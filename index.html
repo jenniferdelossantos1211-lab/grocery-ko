@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fil">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -82,7 +82,7 @@ body{font-size:16px}
 header{border-radius:0 0 26px 26px;padding-top:calc(10px + env(safe-area-inset-top));margin-bottom:12px;box-shadow:inset 0 -2px 0 #fff,0 3px 0 #c3d1ef,0 14px 26px rgba(24,49,109,.16)}
 .tabs{margin-bottom:8px;border-radius:16px;box-shadow:inset 0 2px 5px rgba(24,49,109,.22),0 1px 0 #fff}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 4px}
-.tabs button{min-height:42px;border-radius:12px;font-size:15px}
+.tabs button{min-height:42px;border-radius:12px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:5px}.tabs b{min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:linear-gradient(#ffe066,#fcc419);color:#3d2c00;font-size:12px;line-height:20px;font-weight:750;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 3px rgba(90,65,0,.35)}.tabs b[hidden]{display:none}
 .tabs button[aria-pressed=true]{background:linear-gradient(#fff,#eef3ff);box-shadow:inset 0 1px 0 #fff,0 2px 0 #b7c7ea,0 6px 12px rgba(24,49,109,.2)}
 h1{font-size:clamp(25px,7.500vw,29px)}
 .art{width:104px;margin:-4px 0 -2px}
@@ -125,12 +125,13 @@ footer{border-radius:22px 22px 0 0;padding:12px 0 calc(16px + env(safe-area-inse
 main{padding-bottom:170px}
 dialog{box-shadow:0 4px 0 #c3d1ef,0 30px 60px rgba(20,33,61,.35)}
 @media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}
+section li,section h2{font-size:13px}section .n,section .more{font-size:12px}
 </style></head>
 <body>
 <header><div class="wrap">
-  <nav class="tabs" id="tabs" aria-label="Mga store"></nav>
-  <div class="top">
-    <div><h1 id="store"></h1><label class="date"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></svg><span id="dtext"></span><input type="date" id="date" aria-label="Petsa ng pamimili"></label></div>
+  <nav class="tabs" id="tabs" aria-label="Stores"></nav>
+  <div class="top" hidden>
+    <div><h1 id="store"></h1><label class="date"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></svg><span id="dtext"></span><input type="date" id="date" aria-label="Shopping date"></label></div>
     <svg class="art" viewBox="0 0 136 112" aria-hidden="true">
       <defs>
         <radialGradient id="gA" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#ff9a8a"/><stop offset=".45" stop-color="#e8443a"/><stop offset="1" stop-color="#9c1620"/></radialGradient>
@@ -147,33 +148,33 @@ dialog{box-shadow:0 4px 0 #c3d1ef,0 30px 60px rgba(20,33,61,.35)}
     </svg>
   </div>
   <div class="prog"><div class="bar" aria-hidden="true"><div id="fill"></div></div><p id="count" aria-live="polite"></p></div>
-  <div class="row"><button id="hide" hidden></button><button id="reset" hidden>Alisin ang check</button></div>
+  <div class="row"><button id="hide" hidden></button><button id="reset" hidden>Uncheck all</button></div>
 </div></header>
 <main class="wrap">
-  <div id="empty" hidden><p>Wala pang bibilhin sa store na ito. Isulat sa ibaba ang kailangan mo.</p><button class="plain" id="starter">Ilagay ang mga karaniwang bilihin</button></div>
-  <p id="alldone" hidden>Nakuha na lahat. Nakatago ang mga naka-check.</p>
+  <div id="empty" hidden><p>Nothing to buy at this store yet. Type what you need below.</p><button class="plain" id="starter">Add my usual items</button></div>
+  <p id="alldone" hidden>You got everything. Checked items are hidden.</p>
   <div id="list"></div>
 </main>
 <footer><div class="wrap">
-  <div id="toast" role="status" hidden><span id="tmsg"></span><button class="plain" id="undo">Ibalik</button></div>
-  <div id="sug" role="group" aria-label="Mga dating nailagay" hidden></div>
+  <div id="toast" role="status" hidden><span id="tmsg"></span><button class="plain" id="undo">Undo</button></div>
+  <div id="sug" role="group" aria-label="Items you added before" hidden></div>
   <form class="add" id="add" autocomplete="off">
-    <input type="text" id="name" aria-label="Bibilhin" placeholder="Ano ang bibilhin?" maxlength="80" enterkeyhint="done">
-    <button class="main">Idagdag</button>
+    <input type="text" id="name" aria-label="Item to buy" placeholder="What to buy?" maxlength="80" enterkeyhint="done">
+    <button class="main">Add</button>
     <select id="sec" aria-label="Section" hidden></select>
   </form>
   <p id="err" role="alert"></p>
 </div></footer>
 <dialog id="edit" aria-labelledby="et"><form id="eform" autocomplete="off">
-  <h2 id="et">Baguhin ang item</h2>
-  <label>Pangalan<input type="text" id="ename" maxlength="80"></label>
+  <h2 id="et">Edit item</h2>
+  <label>Name<input type="text" id="ename" maxlength="80"></label>
   <p id="eerr" role="alert"></p>
   <label>Section<select id="esec"></select></label>
-  <div class="acts"><button class="main">I-save</button><button type="button" class="plain" id="ecancel">Huwag na</button><button type="button" class="plain del" id="edel">Burahin</button></div>
+  <div class="acts"><button class="main">Save</button><button type="button" class="plain" id="ecancel">Cancel</button><button type="button" class="plain del" id="edel">Delete</button></div>
 </form></dialog>
 <script>
 const KEY='grocery-ko-v2';
-const SECTIONS=['Gulay at prutas','Karne at isda','Bigas at tinapay','Itlog, gatas at frozen','De lata at pampalasa','Inumin at snacks','Panlinis at gamit sa bahay','Personal na gamit','Iba pa'];
+const SECTIONS=['Fruits & vegetables','Meat & fish','Rice & bread','Eggs, dairy & frozen','Canned goods & condiments','Drinks & snacks','Cleaning & household','Personal care','Others'];
 const WORDS=[
 'gulay prutas saging mansanas orange dalandan kalamansi lemon ubas mangga pakwan papaya pinya avocado strawberry kamatis sibuyas bawang luya patatas carrot carrots repolyo pechay kangkong talong ampalaya sitaw okra kalabasa sayote labanos upo malunggay lettuce letsugas pipino mais mushroom broccoli banana apple onion garlic potato tomato',
 'karne isda manok baboy baka liempo giniling pork beef chicken bangus tilapia galunggong hipon pusit alimango tahong salmon tuna fish shrimp ribs atay',
@@ -215,11 +216,11 @@ function suggest(){
     const rank=x=>{const n=norm(x);return n.startsWith(q)?0:(' '+n).includes(' '+q)?1:n.includes(q)?2:3};
     state.names.filter(x=>rank(x)<3&&!active.has(norm(x))).sort((a,b)=>rank(a)-rank(b)).slice(0,4).forEach(name=>{
       const row=document.createElement('div'),pick=document.createElement('button'),gone=document.createElement('button');
-      pick.className='pick';pick.setAttribute('aria-label','Idagdag ang '+name);
+      pick.className='pick';pick.setAttribute('aria-label','Add '+name);
       const raw=$('name').value.trim(),at=name.toLowerCase().indexOf(raw.toLowerCase());
       if(at<0)pick.textContent=name;
       else{const b=document.createElement('b');b.textContent=name.slice(at,at+raw.length);pick.append(name.slice(0,at),b,name.slice(at+raw.length))}
-      gone.className='gone';gone.innerHTML='&times;';gone.setAttribute('aria-label','Kalimutan ang '+name);
+      gone.className='gone';gone.innerHTML='&times;';gone.setAttribute('aria-label','Forget '+name);
       for(const b of Array.of(pick,gone)){b.type='button';b.onpointerdown=e=>e.preventDefault()}
       pick.onclick=()=>addItem(name);
       gone.onclick=()=>{state.names=state.names.filter(x=>x!==name);save();suggest();$('name').focus()};
@@ -228,7 +229,7 @@ function suggest(){
   }
   box.hidden=!box.children.length;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){$('err').textContent='Hindi na-save sa phone. Baka puno na ang storage.';return false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){$('err').textContent='Not saved on this phone. Storage may be full.';return false}}
 function guess(name){
   const n=norm(name);
   if(Object.hasOwn(state.learned,n))return state.learned[n];
@@ -237,15 +238,15 @@ function guess(name){
   return best;
 }
 const make=(name,sec,i=0)=>({id:Date.now().toString(36)+'-'+i+'-'+Math.random().toString(36).slice(2,7),name,sec,done:false});
-const DAYS=['Linggo','Lunes','Martes','Miyerkules','Huwebes','Biyernes','Sabado'],MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function dateText(v){if(!v)return'Pumili ng petsa';const[y,m,d]=v.split('-').map(Number);return DAYS[new Date(y,m-1,d).getDay()]+', '+MONTHS[m-1]+' '+d}
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dateText(v){if(!v)return'Pick a date';const[y,m,d]=v.split('-').map(Number);return DAYS[new Date(y,m-1,d).getDay()]+', '+MONTHS[m-1]+' '+d}
 function summary(){
   const t=cur().items.length,d=cur().items.filter(x=>x.done).length,part=t?d/t:0;
-  $('count').textContent=!t?'':d===t?'Kumpleto na!':d+' sa '+t;
+  $('count').textContent=!t?'':d===t?'All done!':d+' of '+t;
   $('fill').style.width=part*100+'%';
-  $('reset').hidden=!d;$('hide').hidden=!t;$('hide').textContent=state.hide?'Ipakita ang naka-check'+(d?' ('+d+')':''):'Itago ang naka-check';$('alldone').hidden=!(state.hide&&t&&d===t);$('empty').hidden=!!t;$('starter').hidden=!starter().length;document.querySelector('.row').hidden=!t;document.querySelector('header').classList.toggle('bare',!t);
+  $('reset').hidden=!d;$('hide').hidden=!t;$('hide').textContent=state.hide?'Show checked'+(d?' ('+d+')':''):'Hide checked';$('alldone').hidden=!(state.hide&&t&&d===t);$('empty').hidden=!!t;$('starter').hidden=!starter().length;document.querySelector('.row').hidden=!t;document.querySelector('header').classList.toggle('bare',!t);
   $('store').textContent=cur().name;$('date').value=cur().date;$('dtext').textContent=dateText(cur().date);
-  [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===state.at));
+  [...$('tabs').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===state.at);const k=state.stores[i].items.filter(x=>!x.done).length;b.lastChild.textContent=k;b.lastChild.hidden=!k;b.setAttribute('aria-label',state.stores[i].name+(k?', '+k+' to buy':''))});
 }
 function render(fresh){
   clearTimeout(hiding);
@@ -255,14 +256,14 @@ function render(fresh){
     const sec=document.createElement('section'),top=document.createElement('div'),tile=document.createElement('div'),h=document.createElement('h2'),n=document.createElement('div'),ul=document.createElement('ul');
     top.className='sh';tile.className='tile';tile.style.setProperty('--k',COLOR[i]);tile.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+LOOK[i]+'</svg>';
     h.textContent=title;n.className='n';
-    const tally=()=>{const d=items.filter(x=>x.done).length;n.textContent=d===items.length?'Kumpleto':d+' / '+items.length};
+    const tally=()=>{const d=items.filter(x=>x.done).length;n.textContent=d===items.length?'Done':d+' / '+items.length};
     const shown=state.hide?items.filter(x=>!x.done):items;if(!shown.length)return;
     shown.forEach(x=>{
       const li=document.createElement('li');li.classList.toggle('done',x.done);
       const lab=document.createElement('label'),box=document.createElement('input'),txt=document.createElement('span');
       box.type='checkbox';box.checked=x.done;txt.textContent=x.name;
       box.onchange=()=>{const b=snap();x.done=box.checked;li.classList.toggle('done',x.done);save();tally();
-        if(state.hide&&x.done){toast('Itinago: '+x.name,b);clearTimeout(hiding);hiding=setTimeout(render,600);$('fill').style.width=cur().items.filter(y=>y.done).length/cur().items.length*100+'%'}else summary()};
+        if(state.hide&&x.done){toast('Hidden: '+x.name,b);clearTimeout(hiding);hiding=setTimeout(render,600);$('fill').style.width=cur().items.filter(y=>y.done).length/cur().items.length*100+'%'}else summary()};
       const more=document.createElement('button');more.className='more';more.textContent='Edit';more.setAttribute('aria-label','Edit '+x.name);
       more.onclick=()=>openEdit(x);
       lab.append(box,txt);li.append(lab,more);ul.append(li);
@@ -277,18 +278,18 @@ function render(fresh){
 }
 const snap=()=>JSON.stringify({at:state.at,items:cur().items});
 SECTIONS.forEach((s,i)=>{$('sec').add(new Option(s,i));$('esec').add(new Option(s,i))});
-$('sec').add(new Option('Section: kusang pipiliin','auto'),0);$('sec').value='auto';
+$('sec').add(new Option('Section: pick for me','auto'),0);$('sec').value='auto';
 $('add').onsubmit=e=>{e.preventDefault();addItem($('name').value.trim())};
 function addItem(name){
-  if(!name){$('err').textContent='Isulat muna ang bibilhin.';$('name').focus();return}
+  if(!name){$('err').textContent='Type an item first.';$('name').focus();return}
   const same=cur().items.find(x=>norm(x.name)===norm(name));
-  if(same&&!same.done){$('err').textContent='Nasa listahan na ang '+same.name+'.';return}
+  if(same&&!same.done){$('err').textContent=same.name+' is already on the list.';return}
   $('err').textContent='';
-  if(same){same.done=false;toast('Ibinalik sa bibilhin: '+same.name)}
+  if(same){same.done=false;toast('Back on the list: '+same.name)}
   else{
     const pick=$('sec').value,sec=pick==='auto'?guess(name):Number(pick);
     if(pick!=='auto')state.learned[norm(name)]=sec;
-    added=make(name,sec);cur().items.push(added);toast(name+': nasa '+SECTIONS[sec]);
+    added=make(name,sec);cur().items.push(added);toast(name+': added to '+SECTIONS[sec]);
   }
   remember(name);save();render(added||same);added=null;$('name').value='';suggest();$('sec').value='auto';$('sec').hidden=true;$('name').focus();
 }
@@ -296,18 +297,18 @@ $('name').oninput=()=>{$('err').textContent='';$('sec').hidden=!$('name').value.
 $('name').onkeydown=e=>{if(e.key==='Escape')$('sug').hidden=true};
 $('starter').onclick=()=>{cur().items=starter().map((n,i)=>make(n,guess(n),i));save();render()};
 $('hide').onclick=()=>{state.hide=!state.hide;save();render()};
-$('reset').onclick=()=>{const b=snap();cur().items.forEach(x=>x.done=false);save();render();toast('Inalis ang lahat ng check.',b)};
+$('reset').onclick=()=>{const b=snap();cur().items.forEach(x=>x.done=false);save();render();toast('All items unchecked.',b)};
 $('undo').onclick=()=>{if(before){const b=JSON.parse(before);state.at=b.at;cur().items=b.items;save();render()}$('toast').hidden=true;before=null};
 function openEdit(x){editing=x;$('ename').value=x.name;$('esec').value=x.sec;$('eerr').textContent='';$('edit').showModal()}
 $('eform').onsubmit=e=>{
   e.preventDefault();const n=$('ename').value.trim();
-  if(!n){$('eerr').textContent='Isulat muna ang pangalan.';return}
+  if(!n){$('eerr').textContent='Type a name first.';return}
   editing.name=n;editing.sec=Number($('esec').value);state.learned[norm(n)]=editing.sec;remember(n);
   save();render();$('edit').close();
 };
 $('ecancel').onclick=()=>$('edit').close();
-$('edel').onclick=()=>{const b=snap(),n=editing.name;cur().items=cur().items.filter(x=>x!==editing);save();render();$('edit').close();toast('Binura: '+n,b)};
-state.stores.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>{state.at=i;$('err').textContent='';save();render();suggest();scrollTo(0,0)};$('tabs').append(b)});
+$('edel').onclick=()=>{const b=snap(),n=editing.name;cur().items=cur().items.filter(x=>x!==editing);save();render();$('edit').close();toast('Deleted: '+n,b)};
+state.stores.forEach((s,i)=>{const b=document.createElement('button');b.append(s.name,document.createElement('b'));b.onclick=()=>{state.at=i;$('err').textContent='';save();render();suggest();scrollTo(0,0)};$('tabs').append(b)});
 $('date').onchange=()=>{cur().date=$('date').value;save();summary()};
 $('date').onclick=()=>{try{$('date').showPicker()}catch(e){}};
 render();

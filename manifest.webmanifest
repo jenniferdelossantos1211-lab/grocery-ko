@@ -1,7 +1,7 @@
 {
   "name": "Grocery ko",
   "short_name": "Grocery ko",
-  "lang": "fil",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
